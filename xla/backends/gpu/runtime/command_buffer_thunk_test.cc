@@ -947,11 +947,14 @@ TEST(CommandBufferThunkTest, CublasLtCmd) {
   // Prepare commands sequence for constructing command buffer.
   CommandBufferCmdSequence::Builder builder;
   builder.Emplace<CublasLtCmd>(
-      s0, config.value(), se::gpu::BlasLt::Epilogue::kDefault, 0, slice_a,
-      slice_b, slice_c, slice_d, BufferAllocation::Slice(),
-      BufferAllocation::Slice(), BufferAllocation::Slice(),
-      BufferAllocation::Slice(), BufferAllocation::Slice(),
-      BufferAllocation::Slice(), BufferAllocation::Slice(), slice_workspace);
+      s0, 
+      CublasLtMatmulThunk(nullptr,
+        config.value(), se::gpu::BlasLt::Epilogue::kDefault, 0, slice_a,
+        slice_b, slice_c, slice_d, BufferAllocation::Slice(),
+        BufferAllocation::Slice(), BufferAllocation::Slice(),
+        BufferAllocation::Slice(), BufferAllocation::Slice(),
+        BufferAllocation::Slice(), BufferAllocation::Slice(), 
+        slice_workspace));
   CommandBufferCmdSequence commands = std::move(builder).Build(serialize);
 
   // Construct a thunk with command sequence.
