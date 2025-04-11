@@ -1100,14 +1100,8 @@ absl::StatusOr<const se::CommandBuffer::Command*> CublasLtCmd::Record(
   return RecordTracedCommand(
       execute_params, record_params, std::move(record_action), command_buffer,
       [&](se::Stream* stream) {
-        return plan->ExecuteOnStream(
-            stream, allocs.GetDeviceAddress(a_buffer_),
-            allocs.GetDeviceAddress(b_buffer_),
-            allocs.GetDeviceAddress(c_buffer_),
-            allocs.GetDeviceAddress(d_buffer_), bias, aux, a_scale, b_scale,
-            c_scale, d_scale, d_amax, algorithm,
-            allocs.GetDeviceAddress(workspace_buffer_));
-      }));
+        return ExecuteOnStreamInternal(stream, execute_params);
+      });
 }
 
 CommandBufferCmd::BufferUseVector CublasLtCmd::buffers() {
