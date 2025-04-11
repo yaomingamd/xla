@@ -101,7 +101,7 @@ absl::Status CreateTritonPipeline(mlir::OpPassManager* pm,
   pm->addPass(mlir::createCanonicalizerPass());
 
   if (cc.has_amd_matrix_core()) {
-    pm->addPass(mlir::createTritonAMDGPUStreamPipelinePass(num_stages));
+    pm->addPass(mlir::createTritonAMDGPUStreamPipelinePass(num_stages, /*globalPrefetch=*/0, /*localPrefetch=*/0, /*use_async_copy=*/false));
     // TODO(ROCm) Modify when corresponding run time flags are introduced.
     if (/*use_async_copy=*/false) {  // Not enabled by default.
       pm->addPass(mlir::createTritonAMDGPUCoalesceAsyncCopyPass());
@@ -121,7 +121,7 @@ absl::Status CreateTritonPipeline(mlir::OpPassManager* pm,
   if (cc.has_amd_matrix_core()) {
     pm->addPass(mt::gpu::createTritonGPUReorderInstructions());
   }
-  if (/*(use_block_pingpong == "none") ==*/false) {
+  if (/*(use_block_pingpong == "none") ==*/true) {
     pm->addPass(mlir::createTritonAMDGPUBlockPingpongPass(num_stages));
   }
   if (/*use_buffer_ops=*/false) {  // Not enabled by default.
